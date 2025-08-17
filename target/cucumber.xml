@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="135.554" tests="9" skipped="0" failures="4" errors="0">
+<testcase classname="College Social Network" name="ATG-T1 - Update backlog for a student" time="23.132">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "Update Backlog" from module..............................passed
+And user updates backlog for email "AJ" with count "10".....................passed
+Then backlog should be updated successfully.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T2 - Prevent invalid backlog values" time="22.229">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "Update Backlog" from module..............................passed
+And user updates backlog for email "AJ" with count "-5".....................passed
+Then backlog should be updated successfully.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T3 - Filter Students by Status" time="15.216">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "View By Status" from module..............................passed
+And user searches students by status "timepass".............................passed
+Then filtered results should be shown.......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T4 - Show Student Info by Email" time="13.993">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "View By Email Id" from module............................passed
+And user views student info by email "AJ"...................................passed
+Then student data should be shown in tabular format.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T5 - Handle Invalid or No Email Selection" time="11.389">
+<failure type="org.openqa.selenium.NoSuchElementException" message="Cannot locate option with text: DEMO1@DEMO.COM
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.5', java.version: '23.0.1'
+Driver info: driver.version: unknown">
+<![CDATA[org.openqa.selenium.NoSuchElementException: Cannot locate option with text: DEMO1@DEMO.COM
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.5', java.version: '23.0.1'
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.Select.selectByVisibleText(Select.java:153)
+	at pages.RegistrationPage$ViewByEmailPage.searchByEmail(RegistrationPage.java:141)
+	at stepdefinitions.RegistrationSteps.view_by_email(RegistrationSteps.java:59)
+	at ✽.user views student info by email "DEMO1@DEMO.COM"(file:///Users/shivankpandey/Desktop/College_Social_Network/src/test/resources/features/registration.feature:30)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "View By Email Id" from module............................passed
+And user views student info by email "DEMO1@DEMO.COM".......................failed
+Then system should show no student found error..............................skipped
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T6 - Download File by CGPA" time="11.865">
+<failure type="java.lang.AssertionError" message="File with extension .csv not downloaded.">
+<![CDATA[java.lang.AssertionError: File with extension .csv not downloaded.
+	at pages.RegistrationPage$DownloadPage.verifyFileDownloaded(RegistrationPage.java:182)
+	at stepdefinitions.RegistrationSteps.verify_downloaded_file(RegistrationSteps.java:76)
+	at ✽.file should be downloaded successfully(file:///Users/shivankpandey/Desktop/College_Social_Network/src/test/resources/features/registration.feature:36)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "Download" from module....................................passed
+And user enters CGPA "10" and downloads file................................passed
+Then file should be downloaded successfully.................................failed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T7 - Verify Downloaded File Content" time="11.968">
+<failure type="java.lang.AssertionError" message="File with extension .csv not downloaded.">
+<![CDATA[java.lang.AssertionError: File with extension .csv not downloaded.
+	at pages.RegistrationPage$DownloadPage.verifyFileDownloaded(RegistrationPage.java:182)
+	at stepdefinitions.RegistrationSteps.verify_downloaded_file(RegistrationSteps.java:76)
+	at ✽.file should be downloaded successfully(file:///Users/shivankpandey/Desktop/College_Social_Network/src/test/resources/features/registration.feature:41)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "Download" from module....................................passed
+And user enters CGPA "10" and downloads file................................passed
+Then file should be downloaded successfully.................................failed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T8 - Delete Existing Student" time="14.305">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "Delete Student" from module..............................passed
+And user deletes student with email "smith@test.com"........................passed
+Then student should be deleted successfully.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="College Social Network" name="ATG-T9 - Show Error for Non-existent Email" time="11.308">
+<failure type="org.openqa.selenium.NoSuchElementException" message="Cannot locate option with text: DEMO@DEMO.COM
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.5', java.version: '23.0.1'
+Driver info: driver.version: unknown">
+<![CDATA[org.openqa.selenium.NoSuchElementException: Cannot locate option with text: DEMO@DEMO.COM
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.5', java.version: '23.0.1'
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.Select.selectByVisibleText(Select.java:153)
+	at pages.RegistrationPage$ViewByEmailPage.searchByEmail(RegistrationPage.java:141)
+	at stepdefinitions.RegistrationSteps.view_by_email(RegistrationSteps.java:59)
+	at ✽.user views student info by email "DEMO@DEMO.COM"(file:///Users/shivankpandey/Desktop/College_Social_Network/src/test/resources/features/registration.feature:51)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user logs in with username "admin" and password "admin123".............passed
+And user navigates to Student Portal........................................passed
+When user selects "View By Email Id" from module............................passed
+And user views student info by email "DEMO@DEMO.COM"........................failed
+Then system should show no student found error..............................skipped
+]]></system-out>
+</testcase>
+</testsuite>
